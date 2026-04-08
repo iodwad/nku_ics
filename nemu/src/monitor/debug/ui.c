@@ -18,7 +18,7 @@ char* rl_gets() {
     line_read = NULL;
   }
 
-  line_read = readline("(test nemu) ");
+  line_read = readline("(nemu) ");
 
   if (line_read && *line_read) {
     add_history(line_read);
@@ -38,6 +38,8 @@ static int cmd_q(char *args) {
 
 static int cmd_help(char *args);
 
+static int cmd_si(char *args);
+
 static struct {
   char *name;
   char *description;
@@ -48,6 +50,7 @@ static struct {
   { "q", "Exit NEMU", cmd_q },
 
   /* TODO: Add more commands */
+	{ "si", "Step instruction", cmd_si },
 
 };
 
@@ -75,6 +78,37 @@ static int cmd_help(char *args) {
   }
   return 0;
 }
+
+static int cmd_si(char *args) {
+  /* extract the first argument */
+  char *arg = strtok(NULL, " ");
+  int i;
+
+  if (arg == NULL) {
+    /* no argument given */
+    for (i = 0; i < NR_CMD; i ++) {
+      printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
+    }
+  }
+  else {
+    for (i = 0; i < NR_CMD; i ++) {
+      if (strcmp(arg, cmd_table[i].name) == 0) {
+        printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
+        return 0;
+      }
+    }
+    printf("Unknown command '%s'\n", arg);
+  }
+  return 0;
+}
+
+/*
+static int cmd_si(char *args) {
+	char *arg = strtok(NULL, " ");
+
+	return 0;
+}
+*/
 
 void ui_mainloop(int is_batch_mode) {
   if (is_batch_mode) {
