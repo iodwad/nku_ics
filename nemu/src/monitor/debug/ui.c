@@ -86,9 +86,8 @@ static int cmd_si(char *args) {
 	if (arg == NULL) {
 		i = 1;
 	} else {
-		// puts(arg);
 		sscanf(args, "%d", &i);
-		Log("%d\n", i);
+		Log("i=%d", i);
 	}
 	return 0;
 }
