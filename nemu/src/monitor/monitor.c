@@ -55,6 +55,7 @@ static inline void load_img() {
   long size;
   if (img_file == NULL) {
     size = load_default_img();
+		puts("YES");
   }
   else {
     int ret;
