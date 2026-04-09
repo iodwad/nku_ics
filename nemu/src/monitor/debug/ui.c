@@ -109,7 +109,7 @@ static int cmd_info(char *args) {
 		for (int i = R_EAX; i <= R_EDI; ++i) {
 			printf("%s %15x %15d\n", regsl[i], reg_l(i), reg_l(i));
 		}
-		// printf("eip %.10x\n", CPU_state.eip);
+		printf("eip %15x\n", cpu.eip);
 		for (int i = R_AX; i <= R_DI; ++i) {
 			printf("%s %15x %15d\n", regsw[i], reg_w(i), reg_w(i));
 		}
