@@ -107,14 +107,14 @@ static int cmd_info(char *args) {
 		static const char *regsw[] = {"ax", "cx", "dx", "bx", "sp", "bp", "si", "di"};
 		static const char *regsb[] = {"al", "cl", "dl", "bl", "ah", "ch", "dh", "bh"};
 		for (int i = R_EAX; i <= R_EDI; ++i) {
-			printf("%s %#17x %17d\n", regsl[i], reg_l(i), reg_l(i));
+			printf("%s %#20x %20d\n", regsl[i], reg_l(i), reg_l(i));
 		}
-		printf("eip %#17x\n", cpu.eip);
+		printf("eip %#20x\n", cpu.eip);
 		for (int i = R_AX; i <= R_DI; ++i) {
-			printf("%s %#17x %17d\n", regsw[i], reg_w(i), reg_w(i));
+			printf("%s %#20x %20d\n", regsw[i], reg_w(i), reg_w(i));
 		}
 		for (int i = R_AL; i <= R_BH; ++i) {
-			printf("%s %#17x %17d\n", regsb[i], reg_b(i), reg_b(i));
+			printf("%s %#20x %20d\n", regsb[i], reg_b(i), reg_b(i));
 		}
 	} else if (strcmp(arg, "w") == 0) { // watchpoints
 		printf("waiting for implement\n");
