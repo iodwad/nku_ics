@@ -42,6 +42,8 @@ static int cmd_si(char *args);
 
 static int cmd_info(char *args);
 
+static int cmd_x(char *args);
+
 static struct {
   char *name;
   char *description;
@@ -54,6 +56,7 @@ static struct {
   /* TODO: Add more commands */
 	{ "si", "Step instruction", cmd_si },
 	{ "info", "info", cmd_info },
+	{ "x", "x", cmd_x },
 };
 
 #define NR_CMD (sizeof(cmd_table) / sizeof(cmd_table[0]))
@@ -121,6 +124,16 @@ static int cmd_info(char *args) {
 	} else {
 		printf("ERROR: valid args\n");
 	}
+	return 0;
+}
+
+static int cmd_x(char *args) { // simple version: no need to calculate expr
+	char *arg = strtok(NULL, " ");
+	int n, expr;
+	sscanf(arg, "%d", &n);
+	strtok(NULL, " ");
+	sscanf(arg, "%x", &expr);
+	Log("n=%d expr=%x\n", n, expr);
 	return 0;
 }
 
