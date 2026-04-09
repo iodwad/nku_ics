@@ -144,7 +144,7 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 	Log("n=%d expr=%x\n", n, expr);
 
 	for (int i = 0; i < n; ++i) {
-		printf("%#x:  %#x\n", expr, vaddr_read(expr, 5));
+		printf("%#x:  %#x\n", expr, vaddr_read(expr, 2));
 		expr += 4;
 	}
 	return 0;
