@@ -40,6 +40,8 @@ static int cmd_help(char *args);
 
 static int cmd_si(char *args);
 
+static int cmd_info(char *args);
+
 static struct {
   char *name;
   char *description;
@@ -51,7 +53,7 @@ static struct {
 
   /* TODO: Add more commands */
 	{ "si", "Step instruction", cmd_si },
-
+	{ "info", "info", cmd_info },
 };
 
 #define NR_CMD (sizeof(cmd_table) / sizeof(cmd_table[0]))
@@ -90,6 +92,35 @@ static int cmd_si(char *args) {
 	}
 
 	cpu_exec(i); // no need to care about if i < 0
+	return 0;
+}
+
+static int cmd_info(char *args) {
+	char *arg = strtok(NULL, " ");
+
+	if (arg == NULL) {
+		printf("ERROR: no subcmd for info\n");
+		return 0;
+	}
+	if (strcmp(arg, "r") == 0) { // registers
+		static const char *regsl[] = {"eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"};
+		static const char *regsw[] = {"ax", "cx", "dx", "bx", "sp", "bp", "si", "di"};
+		static const char *regsb[] = {"al", "cl", "dl", "bl", "ah", "ch", "dh", "bh"};
+		for (int i = R_EAX; i <= R_EDI; ++i) {
+			printf("%s %.10x %.10d\n", regsl[i], reg_l(i), reg_l(i));
+		}
+		// printf("eip %.10x\n", CPU_state.eip);
+		for (int i = R_AX; i <= R_DI; ++i) {
+			printf("%s %.10x %.10d\n", regsw[i], reg_w(i), reg_w(i));
+		}
+		for (int i = R_AL; i <= R_BH; ++i) {
+			printf("%s %.10x %.10d\n", regsb[i], reg_b(i), reg_b(i));
+		}
+	} else if (strcmp(arg, "w") == 0) { // watchpoints
+		printf("waiting for implement\n");
+	} else {
+		printf("ERROR: valid args\n");
+	}
 	return 0;
 }
 
