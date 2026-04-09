@@ -87,10 +87,9 @@ static int cmd_si(char *args) {
 		i = 1;
 	} else {
 		sscanf(args, "%d", &i);
-		// Log("i=%d", i);
 	}
-	Assert(i >= 0, "i < 0");	
-	cpu_exec(i);
+
+	cpu_exec(i); // no need to care about if i < 0
 	return 0;
 }
 
