@@ -140,6 +140,7 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 		printf("ERORR: lack of parameter\n");
 		return 0;
 	}
+	Log("%s", arg);
 	sscanf(arg, "%x", &expr);
 	Log("n=%d expr=%x\n", n, expr);
 	return 0;
