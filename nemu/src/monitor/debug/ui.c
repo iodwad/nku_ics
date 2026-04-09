@@ -107,7 +107,7 @@ static int cmd_info(char *args) {
 		static const char *regsw[] = {"ax", "cx", "dx", "bx", "sp", "bp", "si", "di"};
 		static const char *regsb[] = {"al", "cl", "dl", "bl", "ah", "ch", "dh", "bh"};
 		for (int i = R_EAX; i <= R_EDI; ++i) {
-			printf("%s %.10x %.10d\n", regsl[i], reg_l(i), reg_l(i));
+			printf("%s %.10x %d\n", regsl[i], reg_l(i), reg_l(i));
 		}
 		// printf("eip %.10x\n", CPU_state.eip);
 		for (int i = R_AX; i <= R_DI; ++i) {
