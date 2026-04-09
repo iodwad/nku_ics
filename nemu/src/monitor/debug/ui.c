@@ -130,8 +130,16 @@ static int cmd_info(char *args) {
 static int cmd_x(char *args) { // simple version: no need to calculate expr
 	char *arg = strtok(NULL, " ");
 	int n, expr;
+	if (arg == NULL) {
+		printf("ERROR: lack of parameter\n");
+		return 0;
+	}
 	sscanf(arg, "%d", &n);
 	strtok(NULL, " ");
+	if (arg == NULL) {
+		printf("ERORR: lack of parameter\n");
+		return 0;
+	}
 	sscanf(arg, "%x", &expr);
 	Log("n=%d expr=%x\n", n, expr);
 	return 0;
