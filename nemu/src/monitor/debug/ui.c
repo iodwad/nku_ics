@@ -99,7 +99,7 @@ static int cmd_info(char *args) {
 	char *arg = strtok(NULL, " ");
 
 	if (arg == NULL) {
-		printf("ERROR: no subcmd for info\n");
+		printf("ERROR: lack of subcmd for info\n");
 		return 0;
 	}
 	if (strcmp(arg, "r") == 0) { // registers
