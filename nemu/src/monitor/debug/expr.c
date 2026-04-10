@@ -131,8 +131,8 @@ static bool check_parentheses(int l, int r) {
 	if (tokens[l].type != '(' || tokens[r].type != ')') return false;
 	int tot = 1;
 	for (int i = l + 1; i < r; ++i) {
-		if (tokens[l].type == '(') ++tot;
-		if (tokens[r].type == ')') --tot;
+		if (tokens[i].type == '(') ++tot;
+		if (tokens[i].type == ')') --tot;
 		if (tot == 0) return false;
 	}
 	return tot == 1;
