@@ -173,7 +173,11 @@ static int32_t eval(int l, int r) {
 					return 0;
 				}
 			} else if (tot == 0) {
-				if (op == -1 || tokens[i].type == '-' || tokens[i].type == '+') 
+				if (op == -1)
+					op = i;
+				else if (tokens[i].type == '-' || tokens[i].type == '+')
+					op = i;
+				else if (tokens[op].type == '*' || tokens[op].type == '/')
 					op = i;
 			}
 		}
