@@ -111,16 +111,16 @@ static bool make_token(char *e) {
         break;
       }
     }
-		Log("nr_token=%d", nr_token);
-		for (int i = 0; i < nr_token; ++i) {
-			Log("type=%d str=%s", tokens[i].type, tokens[i].str);
-		}
-
     if (i == NR_REGEX) {
       printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
       return false;
     }
   }
+	Log("nr_token=%d", nr_token);
+	for (int i = 0; i < nr_token; ++i) {
+		Log("type=%d str=%s", tokens[i].type, tokens[i].str);
+	}
+
 
   return true;
 }
