@@ -42,6 +42,8 @@ static int cmd_si(char *args);
 
 static int cmd_info(char *args);
 
+static int cmd_p(char *args);
+
 static int cmd_x(char *args);
 
 static struct {
@@ -56,6 +58,7 @@ static struct {
   /* TODO: Add more commands */
 	{ "si", "Step instruction", cmd_si },
 	{ "info", "info", cmd_info },
+	{ "p", "p EXPR", cmd_p }, 
 	{ "x", "x", cmd_x },
 };
 
@@ -124,6 +127,13 @@ static int cmd_info(char *args) {
 	} else {
 		printf("ERROR: valid args\n");
 	}
+	return 0;
+}
+
+static int cmd_p(char *args) {
+	bool is_success;
+	int flag = expr(args, &is_success);
+	return flag;
 	return 0;
 }
 

@@ -7,10 +7,11 @@
 #include <regex.h>
 
 enum {
-  TK_NOTYPE = 256, TK_EQ
+  TK_NOTYPE = 256, TK_EQ,
 
   /* TODO: Add more token types */
 
+	TK_NUM,
 };
 
 static struct rule {
@@ -24,7 +25,13 @@ static struct rule {
 
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
-  {"==", TK_EQ}         // equal
+  {"==", TK_EQ},         // equal
+	{"-", '-'}, 					// sub
+	{"/", '/'},           // div
+	{"\\*", '*'},         // multiply
+	{"\\(", '('},         // left brace
+	{"\\)", ')'},         // right brace
+	{"[0-9]+", TK_NUM},   // TK_NUM
 };
 
 #define NR_REGEX (sizeof(rules) / sizeof(rules[0]) )
@@ -79,8 +86,26 @@ static bool make_token(char *e) {
          * of tokens, some extra actions should be performed.
          */
 
-        switch (rules[i].token_type) {
-          default: TODO();
+        switch (rules[i].token_type) {	
+					case TK_NOTYPE:
+						break;
+
+					case TK_NUM:
+						tokens[nr_token].type = rules[i].token_type;
+
+						assert(substr_len < 32); // need one char for '\0'
+						// int len = min(substr_len, 31);
+						int len = substr_len < 31 ? substr_len : 31;
+						strncpy(tokens[nr_token].str, substr_start, len);
+						tokens[nr_token].str[len] = '\0';
+
+						++nr_token;
+						break;
+
+          default: 
+						tokens[nr_token].type = rules[i].token_type;
+						++nr_token;
+						break;
         }
 
         break;
@@ -103,7 +128,7 @@ uint32_t expr(char *e, bool *success) {
   }
 
   /* TODO: Insert codes to evaluate the expression. */
-  TODO();
+  // TODO();
 
   return 0;
 }
