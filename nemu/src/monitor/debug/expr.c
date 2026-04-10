@@ -116,10 +116,12 @@ static bool make_token(char *e) {
       return false;
     }
   }
+	/*
 	Log("nr_token=%d", nr_token);
 	for (int i = 0; i < nr_token; ++i) {
 		Log("type=%d str=%s", tokens[i].type, tokens[i].str);
 	}
+	*/
 
 
   return true;
