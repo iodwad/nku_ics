@@ -116,15 +116,79 @@ static bool make_token(char *e) {
       return false;
     }
   }
-	/*
+
 	Log("nr_token=%d", nr_token);
 	for (int i = 0; i < nr_token; ++i) {
 		Log("type=%d str=%s", tokens[i].type, tokens[i].str);
 	}
-	*/
-
 
   return true;
+}
+
+static bool is_expr_valid;
+
+static bool check_parentheses(int l, int r) {
+	if (tokens[l].type != '(' || tokens[r].type != ')') return false;
+	int tot = 1;
+	for (int i = l + 1; i < r; ++i) {
+		if (tokens[l].type == '(') ++tot;
+		if (tokens[r].type == ')') --tot;
+		if (tot < 0) return false;
+	}
+	return tot == 1;
+}
+
+static int32_t eval(int l, int r) {
+	if (l > r) {
+		is_expr_valid = false;
+		return 0;
+	} else if (l == r) {
+		if (tokens[l].type != TK_NUM) {
+			is_expr_valid = false;
+			return 0;
+		} else {
+			int num; 
+			sscanf(tokens[l].str, "%d", &num);
+			return num;
+		}
+	} else if (check_parentheses(l, r)) {
+		return eval(l + 1, r - 1);
+	} else {
+		// find dominant operation
+		int op = -1, tot = 0;
+		for (int i = l; i <= r; ++i) {
+			if (tokens[i].type == TK_NUM) {
+				continue;
+			} else if (tokens[i].type == '(') {
+				++tot;
+			} else if (tokens[i].type == ')') {
+				--tot;
+				if (tot < 0) {
+					is_expr_valid = false;
+					return 0;
+				}
+			} else if (tot == 0) {
+				if (op == -1 || tokens[i].type == '-' || tokens[i].type == '+') 
+					op = i;
+			}
+		}
+		int32_t val1 = eval(l, op - 1), val2 = eval(op + 1, r);
+		if (is_expr_valid == false) return 0;
+		switch (tokens[op].type) {	
+			case '*': return val1 * val2;
+			case '/':
+				if (val2 == 0) { 
+					is_expr_valid = false; 
+					return 0;
+				}
+				return val1 / val2;
+			case '+': return val1 + val2;
+			case '-': return val1 - val2;
+			default:
+				is_expr_valid = false;
+				return 0;
+		}
+	}
 }
 
 uint32_t expr(char *e, bool *success) {
@@ -135,6 +199,14 @@ uint32_t expr(char *e, bool *success) {
 
   /* TODO: Insert codes to evaluate the expression. */
   // TODO();
+	is_expr_valid = true; // initialization
 
+	int32_t result = eval(0, nr_token - 1);
+	if (is_expr_valid) {
+		*success = true;
+		return result;
+	} 
+
+	*success = false;
   return 0;
 }

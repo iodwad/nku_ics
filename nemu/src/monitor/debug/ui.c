@@ -132,8 +132,13 @@ static int cmd_info(char *args) {
 
 static int cmd_p(char *args) {
 	bool is_success;
-	int flag = expr(args, &is_success);
-	return flag;
+	int result = expr(args, &is_success);
+	if (is_success) {
+		printf("result = %d\n", result);
+		return 0;
+	}
+
+	printf("Invalid expression!\n");
 	return 0;
 }
 
