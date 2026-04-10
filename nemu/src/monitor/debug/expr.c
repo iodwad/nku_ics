@@ -168,7 +168,7 @@ static int32_t eval(int l, int r) {
 				if (tot < 0) {
 					is_expr_valid = false;
 					// Log("bracket match failed");
-					Log("bracket match failed, l=%d r=%d", l, r);
+					Log("bracket match failed, l=%d r=%d i=%d", l, r, i);
 					return 0;
 				}
 			} else if (tot == 0) {
