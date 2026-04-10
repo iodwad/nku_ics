@@ -141,10 +141,12 @@ static bool check_parentheses(int l, int r) {
 static int32_t eval(int l, int r) {
 	if (l > r) {
 		is_expr_valid = false;
+		Log("empty expr");
 		return 0;
 	} else if (l == r) {
 		if (tokens[l].type != TK_NUM) {
 			is_expr_valid = false;
+			Log("Not num");
 			return 0;
 		} else {
 			int num; 
@@ -165,6 +167,7 @@ static int32_t eval(int l, int r) {
 				--tot;
 				if (tot < 0) {
 					is_expr_valid = false;
+					Log("bracket match failed");
 					return 0;
 				}
 			} else if (tot == 0) {
@@ -179,6 +182,7 @@ static int32_t eval(int l, int r) {
 			case '/':
 				if (val2 == 0) { 
 					is_expr_valid = false; 
+					Log("Divided by 0");
 					return 0;
 				}
 				return val1 / val2;
@@ -186,6 +190,7 @@ static int32_t eval(int l, int r) {
 			case '-': return val1 - val2;
 			default:
 				is_expr_valid = false;
+				Log("Other");
 				return 0;
 		}
 	}
