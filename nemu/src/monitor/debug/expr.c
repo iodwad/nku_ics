@@ -139,6 +139,7 @@ static bool check_parentheses(int l, int r) {
 }
 
 static int32_t eval(int l, int r) {
+	Log("l=%d r=%d", l, r);
 	if (l > r) {
 		is_expr_valid = false;
 		Log("empty expr");
