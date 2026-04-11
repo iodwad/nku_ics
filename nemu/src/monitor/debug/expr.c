@@ -226,6 +226,7 @@ static uint32_t eval(int l, int r) {
 					if (strcmp(regsw[i], tokens[l].str + 1) == 0) return reg_w(i);
 				for (int i = R_AL; i <= R_BH; ++i)
 					if (strcmp(regsb[i], tokens[l].str + 1) == 0) return reg_b(i);
+				if (strcmp("eip", tokens[l].str + 1) == 0) return cpu.eip;
 				is_expr_valid = false;
 				Log("register name error");
 			default:
