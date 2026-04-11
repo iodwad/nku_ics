@@ -223,10 +223,13 @@ static uint32_t eval(int l, int r) {
 		switch (tokens[l].type) {
 			case TK_NUM: 
 				sscanf(tokens[l].str, "%d", &num);
+				return num;
 			case TK_HEXNUM:
 				sscanf(tokens[l].str, "%x", &num);
+				return num;
 			case TK_REG:	
 				// TODO;
+				return num;
 			default:
 				is_expr_valid = false;
 				Log("Not num");
