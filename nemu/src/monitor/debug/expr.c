@@ -11,7 +11,7 @@ enum {
 
   /* TODO: Add more token types */
 
-	TK_NUM, 
+	TK_NUM, TK_HEXNUM, TK_REG, 
 	TK_NEG, TK_DEREF, 
 	TK_EQ, TK_NEQ, TK_LEQ, TK_GEQ, TK_LAND, TK_LOR, 
 	TK_LSHIFT, TK_RSHIFT, 
@@ -19,28 +19,6 @@ enum {
 };
 
 static int get_precedence(int type) {
-	/*
-	switch (type) {
-		case TK_LOR: return 1;
-		case TK_LAND: return 2;
-
-		case TK_EQ: return 3;
-		case TK_NEQ: return 3;
-
-		case '+': return 4;
-		case '-': return 4;
-
-		case '*': return 5;
-		case '/': return 5;
-
-		case TK_NEG: return 6;
-		case TK_DEREF: return 6;
-		case TK_LNOT: return 6;
-		default: 
-			assert(0);
-			return -1;
-	}
-	*/
 	switch (type) {
 		case TK_NEG:
 		case TK_DEREF:
@@ -90,29 +68,30 @@ static struct rule {
    * Pay attention to the precedence level of different rules.
    */
 
-  {" +", TK_NOTYPE},    // spaces
-	{"<=", TK_LEQ},
-	{"<<", TK_LSHIFT},
-	{"<", '<'},
-	{">=", TK_GEQ},
-	{">>", TK_RSHIFT},
-	{">", '>'}, 
-  {"\\+", '+'},         // plus
-  {"==", TK_EQ},         // equal
-	{"!=", TK_NEQ}, 
-	{"&&", TK_LAND},
-	{"&", '&'},
-	{"\\|\\|", TK_LOR}, 
-	{"\\|", '|'}, 
-	{"~", '~'},
-	{"\\^", '^'},
-	{"!", '!'}, 
-	{"-", '-'}, 					// sub
-	{"/", '/'},           // div
-	{"\\*", '*'},         // multiply
-	{"\\(", '('},         // left brace
-	{"\\)", ')'},         // right brace
-	{"[0-9]+", TK_NUM},   // TK_NUM
+  {" +", TK_NOTYPE},              // spaces
+	{"<=", TK_LEQ},                 // <=
+	{"<<", TK_LSHIFT},              // <<, bitwise
+	{"<", '<'},                     // <
+	{">=", TK_GEQ},                 // >=
+	{">>", TK_RSHIFT},              // >>
+	{">", '>'},                     // >
+  {"\\+", '+'},                   // plus
+  {"==", TK_EQ},                  // equal
+	{"!=", TK_NEQ},                 // ==
+	{"&&", TK_LAND},                // &&
+	{"&", '&'},                     // &
+	{"\\|\\|", TK_LOR},             // ||
+	{"\\|", '|'},                   // |
+	{"~", '~'},                     // ~
+	{"\\^", '^'},                   // ^
+	{"!", '!'},                     // !
+	{"-", '-'}, 					          // sub
+	{"/", '/'},                     // div
+	{"\\*", '*'},                   // multiply
+	{"\\(", '('},                   // left brace
+	{"\\)", ')'},                   // right brace
+	{"0[xX][0-9a-fA-F]+", TK_HEXNUM},     // HEXNUM
+	{"[0-9]+", TK_NUM},             // TK_NUM
 };
 
 #define NR_REGEX (sizeof(rules) / sizeof(rules[0]) )
@@ -172,6 +151,8 @@ static bool make_token(char *e) {
 						break;
 
 					case TK_NUM:
+					case TK_HEXNUM:
+					case TK_REG:
 						tokens[nr_token].type = rules[i].token_type;
 
 						assert(substr_len < 32); // need one char for '\0'
@@ -226,15 +207,32 @@ static uint32_t eval(int l, int r) {
 		Log("empty expr");
 		return 0;
 	} else if (l == r) {
+		/*
 		if (tokens[l].type != TK_NUM) {
 			is_expr_valid = false;
 			Log("Not num");
 			return 0;
 		} else {
-			int num; 
-			sscanf(tokens[l].str, "%d", &num);
-			return num;
+			if (tokens[i].type == TK_NUM) {
+					int num; 
+					sscanf(tokens[l].str, "%d", &num);
+					return num;
+			} else if (tokens[i].type == TK+
+		*/
+		int num;
+		switch (tokens[l].type) {
+			case TK_NUM: 
+				sscanf(tokens[l].str, "%d", &num);
+			case TK_HEXNUM:
+				sscanf(tokens[l].str, "%x", &num);
+			case TK_REG:	
+				// TODO;
+			default:
+				is_expr_valid = false;
+				Log("Not num");
+				return 0;
 		}
+		return num;
 	} else if (check_parentheses(l, r)) {
 		return eval(l + 1, r - 1);
 	} else {
