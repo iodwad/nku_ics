@@ -11,8 +11,23 @@ enum {
 
   /* TODO: Add more token types */
 
-	TK_NUM,
+	TK_NUM, TK_NEG, TK_DEREF,
 };
+
+static int get_precedence(int type) {
+	switch (type) {
+		case '+': return 1;
+		case '-': return 1;
+		case '*': return 2;
+		case '/': return 2;
+		case TK_NEG: return 3;
+		case TK_DEREF: return 3;
+		default: 
+			assert(0);
+			return -1;
+	}
+	return -1;
+}
 
 static struct rule {
   char *regex;
@@ -138,7 +153,7 @@ static bool check_parentheses(int l, int r) {
 	return tot == 1;
 }
 
-static int32_t eval(int l, int r) {
+static uint32_t eval(int l, int r) {
 	Log("l=%d r=%d", l, r);
 	if (l > r) {
 		is_expr_valid = false;
@@ -158,7 +173,7 @@ static int32_t eval(int l, int r) {
 		return eval(l + 1, r - 1);
 	} else {
 		// find dominant operation
-		int op = -1, tot = 0;
+		int op = -1, min_p = 9999, tot = 0;
 		for (int i = l; i <= r; ++i) {
 			if (tokens[i].type == TK_NUM) {
 				continue;
@@ -173,15 +188,38 @@ static int32_t eval(int l, int r) {
 					return 0;
 				}
 			} else if (tot == 0) {
+				/*
 				if (op == -1)
 					op = i;
 				else if (tokens[i].type == '-' || tokens[i].type == '+')
 					op = i;
 				else if (tokens[op].type == '*' || tokens[op].type == '/')
 					op = i;
+					*/
+				// if (op == -1 || get_precence(tokens[i].type) <= get_precence(tokens[op].type)) {
+
+				int nowp = get_precedence(tokens[i].type);
+				if (nowp <= min_p) {
+					if (nowp != min_p || min_p != get_precedence(TK_NEG)) {
+						op = i;
+						min_p = nowp;
+					}
+				}
 			}
 		}
-		int32_t val1 = eval(l, op - 1), val2 = eval(op + 1, r);
+
+		if (min_p == get_precedence(TK_NEG)) {
+			uint32_t val = eval(op + 1, r);
+			switch (tokens[op].type) {
+				case TK_NEG: return -val;
+				case TK_DEREF: return vaddr_read(val, 4);
+				default:
+					assert(0);	
+					return 0;
+			}
+		}
+
+		uint32_t val1 = eval(l, op - 1), val2 = eval(op + 1, r);
 		if (is_expr_valid == false) return 0;
 		switch (tokens[op].type) {	
 			case '*': return val1 * val2;
@@ -210,6 +248,17 @@ uint32_t expr(char *e, bool *success) {
 
   /* TODO: Insert codes to evaluate the expression. */
   // TODO();
+	for (int i = 0; i < nr_token; ++i) {
+		if (tokens[i].type == '*' && 
+				(i == 0 || (tokens[i - 1].type != TK_NUM && tokens[i - 1].type != ')'))) {
+			tokens[i].type = TK_DEREF;
+		}
+		if (tokens[i].type == '-' &&
+				(i == 0 || (tokens[i - 1].type != TK_NUM && tokens[i - 1].type != ')'))) {
+			tokens[i].type = TK_NEG;
+		}
+	}
+
 	is_expr_valid = true; // initialization
 
 	int32_t result = eval(0, nr_token - 1);
