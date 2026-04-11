@@ -54,7 +54,7 @@ static struct rule {
   {"==", TK_EQ},         // equal
 	{"!=", TK_NEQ}, 
 	{"&&", TK_LAND},
-	{"||", TK_LOR}, 
+	{"\\|\\|", TK_LOR}, 
 	{"-", '-'}, 					// sub
 	{"/", '/'},           // div
 	{"\\*", '*'},         // multiply
