@@ -93,6 +93,7 @@ static struct rule {
 	{"\\)", ')'},                   // right brace
 	{"0[xX][0-9a-fA-F]+", TK_HEXNUM},     // HEXNUM
 	{"[0-9]+", TK_NUM},             // TK_NUM
+	{"\\$[a-z]+", TK_REG}, // TK_REG
 };
 
 #define NR_REGEX (sizeof(rules) / sizeof(rules[0]) )
@@ -202,24 +203,12 @@ static bool check_parentheses(int l, int r) {
 }
 
 static uint32_t eval(int l, int r) {
-	Log("l=%d r=%d", l, r);
+	// Log("l=%d r=%d", l, r);
 	if (l > r) {
 		is_expr_valid = false;
 		Log("empty expr");
 		return 0;
 	} else if (l == r) {
-		/*
-		if (tokens[l].type != TK_NUM) {
-			is_expr_valid = false;
-			Log("Not num");
-			return 0;
-		} else {
-			if (tokens[i].type == TK_NUM) {
-					int num; 
-					sscanf(tokens[l].str, "%d", &num);
-					return num;
-			} else if (tokens[i].type == TK+
-		*/
 		int num;
 		switch (tokens[l].type) {
 			case TK_NUM: 
@@ -230,7 +219,15 @@ static uint32_t eval(int l, int r) {
 				return num;
 			case TK_REG:	
 				// TODO;
-				return num;
+				// char *_reg = tokens[l].str + 1;
+				for (int i = R_EAX; i <= R_EDI; ++i) 
+					if (strcmp(regsl[i], tokens[l].str + 1) == 0) return reg_l(i);
+				for (int i = R_AX; i <= R_DI; ++i)
+					if (strcmp(regsw[l], tokens[l].str + 1) == 0) return reg_w(i);
+				for (int i = R_AL; i <= R_BH; ++i)
+					if (strcmp(regsb[l], tokens[l].str + 1) == 0) return reg_b(i);
+				is_expr_valid = false;
+				Log("register name error");
 			default:
 				is_expr_valid = false;
 				Log("Not num");
