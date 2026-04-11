@@ -93,7 +93,7 @@ static struct rule {
 	{"\\)", ')'},                   // right brace
 	{"0[xX][0-9a-fA-F]+", TK_HEXNUM},     // HEXNUM
 	{"[0-9]+", TK_NUM},             // TK_NUM
-	{"\\$[a-z]+", TK_REG}, // TK_REG
+	{"\\$[a-z]+", TK_REG},          // TK_REG
 };
 
 #define NR_REGEX (sizeof(rules) / sizeof(rules[0]) )
@@ -249,21 +249,10 @@ static uint32_t eval(int l, int r) {
 				--tot;
 				if (tot < 0) {
 					is_expr_valid = false;
-					// Log("bracket match failed");
 					Log("bracket match failed, l=%d r=%d i=%d", l, r, i);
 					return 0;
 				}
 			} else if (tot == 0) {
-				/*
-				if (op == -1)
-					op = i;
-				else if (tokens[i].type == '-' || tokens[i].type == '+')
-					op = i;
-				else if (tokens[op].type == '*' || tokens[op].type == '/')
-					op = i;
-					*/
-				// if (op == -1 || get_precence(tokens[i].type) <= get_precence(tokens[op].type)) {
-
 				int nowp = get_precedence(tokens[i].type);
 				if (nowp <= min_p) {
 					if (nowp != min_p || min_p != get_precedence(TK_NEG)) {
