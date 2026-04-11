@@ -243,7 +243,7 @@ static uint32_t eval(int l, int r) {
 		// find dominant operation
 		int op = -1, min_p = 9999, tot = 0;
 		for (int i = l; i <= r; ++i) {
-			if (tokens[i].type == TK_NUM) {
+			if (tokens[i].type == TK_NUM || tokens[i].type == TK_HEXNUM || tokens[i].type == TK_REG) {
 				continue;
 			} else if (tokens[i].type == '(') {
 				++tot;
