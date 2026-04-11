@@ -53,6 +53,7 @@ static int get_precedence(int type) {
 		case TK_LOR:
 			return 3;
 		default:
+			Log("type=%d", type);
 			assert(0);
 			return -1;
 	}
