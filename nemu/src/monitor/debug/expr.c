@@ -7,21 +7,32 @@
 #include <regex.h>
 
 enum {
-  TK_NOTYPE = 256, TK_EQ,
+  TK_NOTYPE = 256,
 
   /* TODO: Add more token types */
 
-	TK_NUM, TK_NEG, TK_DEREF,
+	TK_NUM, 
+	TK_NEG, TK_DEREF, TK_LNOT, 
+	TK_EQ, TK_NEQ, TK_LAND, TK_LOR,
 };
 
 static int get_precedence(int type) {
 	switch (type) {
-		case '+': return 1;
-		case '-': return 1;
-		case '*': return 2;
-		case '/': return 2;
-		case TK_NEG: return 3;
-		case TK_DEREF: return 3;
+		case TK_LOR: return 1;
+		case TK_LAND: return 2;
+
+		case TK_EQ: return 3;
+		case TK_NEQ: return 3;
+
+		case '+': return 4;
+		case '-': return 4;
+
+		case '*': return 5;
+		case '/': return 5;
+
+		case TK_NEG: return 6;
+		case TK_DEREF: return 6;
+		case TK_LNOT: return 6;
 		default: 
 			assert(0);
 			return -1;
@@ -41,6 +52,9 @@ static struct rule {
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"==", TK_EQ},         // equal
+	{"!=", TK_NEQ}, 
+	{"&&", TK_LAND},
+	{"||", TK_LOR}, 
 	{"-", '-'}, 					// sub
 	{"/", '/'},           // div
 	{"\\*", '*'},         // multiply
@@ -213,6 +227,7 @@ static uint32_t eval(int l, int r) {
 			switch (tokens[op].type) {
 				case TK_NEG: return -val;
 				case TK_DEREF: return vaddr_read(val, 4);
+				case TK_LNOT: return !val;
 				default:
 					assert(0);	
 					return 0;
@@ -232,6 +247,10 @@ static uint32_t eval(int l, int r) {
 				return val1 / val2;
 			case '+': return val1 + val2;
 			case '-': return val1 - val2;
+			case TK_LAND: return val1 && val2;
+			case TK_LOR: return val1 || val2;
+			case TK_EQ: return val1 == val2;
+			case TK_NEQ: return val1 != val2;
 			default:
 				is_expr_valid = false;
 				Log("Other");
@@ -254,6 +273,10 @@ uint32_t expr(char *e, bool *success) {
 			tokens[i].type = TK_DEREF;
 		}
 		if (tokens[i].type == '-' &&
+				(i == 0 || (tokens[i - 1].type != TK_NUM && tokens[i - 1].type != ')'))) {
+			tokens[i].type = TK_NEG;
+		}
+		if (tokens[i].type == '!' &&
 				(i == 0 || (tokens[i - 1].type != TK_NUM && tokens[i - 1].type != ')'))) {
 			tokens[i].type = TK_NEG;
 		}
