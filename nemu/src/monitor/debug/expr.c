@@ -158,7 +158,6 @@ static bool make_token(char *e) {
 						tokens[nr_token].type = rules[i].token_type;
 
 						assert(substr_len < 32); // need one char for '\0'
-						// int len = min(substr_len, 31);
 						int len = substr_len < 31 ? substr_len : 31;
 						strncpy(tokens[nr_token].str, substr_start, len);
 						tokens[nr_token].str[len] = '\0';
@@ -180,13 +179,6 @@ static bool make_token(char *e) {
       return false;
     }
   }
-
-	/*
-	Log("nr_token=%d", nr_token);
-	for (int i = 0; i < nr_token; ++i) {
-		Log("type=%d str=%s", tokens[i].type, tokens[i].str);
-	}
-	*/
 
   return true;
 }
@@ -319,7 +311,6 @@ uint32_t expr(char *e, bool *success) {
   }
 
   /* TODO: Insert codes to evaluate the expression. */
-  // TODO();
 	for (int i = 0; i < nr_token; ++i) {
 		if (tokens[i].type == '*' && 
 				(i == 0 || (tokens[i - 1].type != TK_NUM && tokens[i - 1].type != ')'))) {
