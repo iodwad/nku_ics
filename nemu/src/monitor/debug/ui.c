@@ -109,9 +109,9 @@ static int cmd_info(char *args) {
 		return 0;
 	}
 	if (strcmp(arg, "r") == 0) { // registers
-		static const char *regsl[] = {"eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"};
-		static const char *regsw[] = {"ax", "cx", "dx", "bx", "sp", "bp", "si", "di"};
-		static const char *regsb[] = {"al", "cl", "dl", "bl", "ah", "ch", "dh", "bh"};
+		// static const char *regsl[] = {"eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"};
+		// static const char *regsw[] = {"ax", "cx", "dx", "bx", "sp", "bp", "si", "di"};
+		// static const char *regsb[] = {"al", "cl", "dl", "bl", "ah", "ch", "dh", "bh"};
 		for (int i = R_EAX; i <= R_EDI; ++i) {
 			printf("%s %#20x %20d\n", regsl[i], reg_l(i), reg_l(i));
 		}
