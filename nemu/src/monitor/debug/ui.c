@@ -172,6 +172,7 @@ static int cmd_w(char *args) {
 		printf("ERROR: lack of parameter\n");
 		return 0;
 	}
+	puts(arg);
 	bool is_valid_expr = false;
 	int nowv = expr(args, &is_valid_expr);
 	if (!is_valid_expr) {
