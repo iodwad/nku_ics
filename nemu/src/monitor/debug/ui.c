@@ -145,7 +145,8 @@ static int cmd_p(char *args) {
 
 static int cmd_x(char *args) { // simple version: no need to calculate expr
 	// assert(0);
-	char *arg = strtok(NULL, " ");
+	// char *arg = strtok(NULL, " ");
+	char *arg = args;
 	// puts(arg);
 	int n, val;
 	if (arg == NULL) {
