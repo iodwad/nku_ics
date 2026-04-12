@@ -143,7 +143,7 @@ static int cmd_p(char *args) {
 	return 0;
 }
 
-static int cmd_x(char *args) { // simple version: no need to calculate expr
+static int cmd_x(char *args) { 
 	char *arg = strtok(NULL, " ");
 	int n, val;
 	if (arg == NULL) {
@@ -175,7 +175,6 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 }
 
 static int cmd_w(char *args) {
-	// char *arg = strtok(NULL, " ");
 	char *arg = args;
 	while (*arg == ' ') ++arg;
 	puts(arg);
@@ -183,7 +182,6 @@ static int cmd_w(char *args) {
 		printf("ERROR: lack of parameter\n");
 		return 0;
 	}
-	// puts(args);
 	bool is_valid_expr = false;
 	int nowv = expr(arg, &is_valid_expr);
 	if (!is_valid_expr) {
@@ -204,14 +202,6 @@ static int cmd_d(char *args) {
 	}
 	int N;
 	sscanf(args, "%d", &N);
-	/*
-	WP *i = head;
-	while (i != NULL && i->NO != N) i = i->next;
-	if (i == NULL) {
-		printf("ERROR: watchpoint not found\n");
-		return 0;
-	}
-	*/
 	WP *now_wp = find_wp(N);
 	if (now_wp == NULL) {
 		printf("watchpoints not found!\n");
