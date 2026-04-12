@@ -154,7 +154,7 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 		return 0;
 	}
 	sscanf(arg, "%d", &n);
-	// arg = strtok(NULL, " ");
+	arg = strtok(NULL, " ");
 	puts(arg); assert(0);
 	if (arg == NULL) {
 		printf("ERORR: lack of parameter\n");
