@@ -178,6 +178,7 @@ static int cmd_w(char *args) {
 	// char *arg = strtok(NULL, " ");
 	char *arg = args;
 	while (*arg == ' ') ++arg;
+	puts(arg);
 	if (*arg == '\0') {
 		printf("ERROR: lack of parameter\n");
 		return 0;
