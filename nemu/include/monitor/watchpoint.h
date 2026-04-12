@@ -13,3 +13,6 @@ typedef struct watchpoint {
 } WP;
 
 #endif
+
+extern WP* new_wp();
+extern void free_wp(WP *wp);
