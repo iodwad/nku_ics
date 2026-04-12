@@ -175,14 +175,14 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 }
 
 static int cmd_w(char *args) {
-	// char *arg = strtok(NULL, " ");
-	if (args == NULL) {
+	char *arg = strtok(NULL, " ");
+	if (arg == NULL) {
 		printf("ERROR: lack of parameter\n");
 		return 0;
 	}
-	puts(args);
+	// puts(args);
 	bool is_valid_expr = false;
-	int nowv = expr(args, &is_valid_expr);
+	int nowv = expr(arg, &is_valid_expr);
 	if (!is_valid_expr) {
 		printf("ERORR: invalid expr!\n");
 		return 0;
