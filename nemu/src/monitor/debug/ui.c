@@ -202,6 +202,10 @@ static int cmd_d(char *args) {
 	}
 	*/
 	WP *now_wp = find_wp(N);
+	if (now_wp == NULL) {
+		printf("watchpoints not found!\n");
+		return 0;
+	}
 	free_wp(now_wp);
 	return 0;
 }
