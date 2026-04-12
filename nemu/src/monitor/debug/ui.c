@@ -100,7 +100,7 @@ static int cmd_si(char *args) {
 	if (arg == NULL) {
 		i = 1;
 	} else {
-		sscanf(args, "%d", &i);
+		sscanf(arg, "%d", &i);
 	}
 
 	cpu_exec(i); // no need to care about if i < 0
@@ -108,9 +108,7 @@ static int cmd_si(char *args) {
 }
 
 static int cmd_info(char *args) {
-	puts(args);
 	char *arg = strtok(NULL, " ");
-	puts(args);
 
 	if (arg == NULL) {
 		printf("ERROR: lack of subcmd for info\n");
@@ -169,12 +167,12 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 }
 
 static int cmd_w(char *args) {
-	char *arg = strtok(NULL, " ");
-	if (arg == NULL) {
+	// char *arg = strtok(NULL, " ");
+	if (args == NULL) {
 		printf("ERROR: lack of parameter\n");
 		return 0;
 	}
-	puts(arg);
+	puts(args);
 	bool is_valid_expr = false;
 	int nowv = expr(args, &is_valid_expr);
 	if (!is_valid_expr) {
