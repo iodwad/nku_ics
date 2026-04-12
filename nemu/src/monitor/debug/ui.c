@@ -175,8 +175,10 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 }
 
 static int cmd_w(char *args) {
-	char *arg = strtok(NULL, " ");
-	if (arg == NULL) {
+	// char *arg = strtok(NULL, " ");
+	char *arg = args;
+	while (*arg == ' ') ++arg;
+	if (*arg == '\0') {
 		printf("ERROR: lack of parameter\n");
 		return 0;
 	}
