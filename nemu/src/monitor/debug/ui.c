@@ -110,6 +110,7 @@ static int cmd_si(char *args) {
 static int cmd_info(char *args) {
 	puts(args);
 	char *arg = strtok(NULL, " ");
+	puts(args);
 
 	if (arg == NULL) {
 		printf("ERROR: lack of subcmd for info\n");
