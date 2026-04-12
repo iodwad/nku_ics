@@ -30,7 +30,8 @@ void cpu_exec(uint64_t n) {
 
 #ifdef DEBUG
     /* TODO: check watchpoints here. */
-		info_wp();
+		if (check_wp() == false) 
+			nemu_state = NEMU_STOP;
 #endif
 
 #ifdef HAS_IOE

@@ -27,3 +27,4 @@ extern void free_wp(WP *wp);
 
 extern void info_wp();
 extern WP* find_wp(int n);
+extern bool check_wp();

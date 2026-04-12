@@ -72,3 +72,21 @@ WP* find_wp(int n) {
 	if (i == NULL || i->NO != n) return NULL;
 	return i;
 }
+
+bool check_wp() {
+	WP *i = head;
+	bool status = true;
+	while (i != NULL) {
+		bool is_success;
+		int now_val = expr(i->expr_str, &is_success);
+		if (now_val != i->val) {
+			printf("watchpoint %d: %s\n\n", i->NO, i->expr_str);
+			printf("Old value = %d\n", i->val);
+			printf("New Value = %d\n", now_val);
+			i->val = now_val;
+			status = false;
+		}
+		i = i->next;
+	}
+	return status;
+}
