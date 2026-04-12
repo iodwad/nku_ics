@@ -145,7 +145,7 @@ static int cmd_p(char *args) {
 
 static int cmd_x(char *args) { // simple version: no need to calculate expr
 	char *arg = strtok(NULL, " ");
-	int n, expr;
+	int n, val;
 	if (arg == NULL) {
 		printf("ERROR: lack of parameter\n");
 		return 0;
@@ -156,12 +156,18 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 		printf("ERORR: lack of parameter\n");
 		return 0;
 	}
-	sscanf(arg, "%x", &expr);
+	// sscanf(arg, "%x", &expr);
 	// Log("n=%d expr=%x\n", n, expr);
+	bool is_success = false; 
+	val = expr(arg, &is_success);
+	if (is_success == false) {
+		printf("Invalid expression!\n");
+		return 0;
+	}
 
 	for (int i = 0; i < n; ++i) {
-		printf("%#x:  %#.8x\n", expr, vaddr_read(expr, 4));
-		expr += 4;
+		printf("%#x:  %#.8x\n", val, vaddr_read(val, 4));
+		val += 4;
 	}
 	return 0;
 }
