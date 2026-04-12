@@ -62,7 +62,7 @@ void info_wp() {
 	}
 	printf("Num          Hit_times          What                  Value\n");
 	for (WP *i = head; i != NULL; i = i->next) {
-		printf("%d            %d                  %s                  %d\n", i->NO, i->hit_times, i->expr_str, i->val);
+		printf("%d            %d                  %s                     %d\n", i->NO, i->hit_times, i->expr_str, i->val);
 	}
 }
 
