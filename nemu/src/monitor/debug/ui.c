@@ -145,6 +145,7 @@ static int cmd_p(char *args) {
 
 static int cmd_x(char *args) { // simple version: no need to calculate expr
 	char *arg = strtok(NULL, " ");
+	puts(arg);
 	int n, val;
 	if (arg == NULL) {
 		printf("ERROR: lack of parameter\n");
