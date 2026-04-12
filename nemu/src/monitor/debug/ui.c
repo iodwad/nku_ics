@@ -191,7 +191,7 @@ static int cmd_w(char *args) {
 		return 0;
 	}
 	WP *now_wp = new_wp();
-	strcpy(now_wp->expr_str, args);
+	strcpy(now_wp->expr_str, arg);
 	now_wp->val = nowv;
 	return 0;
 }
