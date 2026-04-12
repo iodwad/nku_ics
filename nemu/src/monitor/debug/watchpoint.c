@@ -20,9 +20,25 @@ void init_wp_pool() {
 
 /* TODO: Implement the functionality of watchpoint */
 
+int wp_tot;
+
 WP* new_wp() {
-	return free_;
+	if (wp_tot == NR_WP) {
+		assert(0);
+	}
+	++wp_tot;
+	WP *now = free_; free_ = free_->next;
+	now->next = head; head = now;
+	return now;
 }
 
 void free_wp(WP *wp) {
+	WP *i = NULL;
+	if (head == wp) {
+		i = head->next;
+		head->next = free_; free_ = head;
+		head = i;
+	}
+	i = head;
+	for (i = head; i->next != wp; i = i->next);
 }
