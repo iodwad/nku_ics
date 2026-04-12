@@ -60,9 +60,9 @@ void info_wp() {
 		printf("No watchpoints.\n");
 		return;
 	}
-	printf("Num          Hit_times          What\n");
+	printf("Num          Hit_times          What          Value\n");
 	for (WP *i = head; i != NULL; i = i->next) {
-		printf("%d            %d                  %s\n", i->NO, i->hit_times, i->expr_str);
+		printf("%d            %d                  %s             %d\n", i->NO, i->hit_times, i->expr_str, i->val);
 	}
 }
 
