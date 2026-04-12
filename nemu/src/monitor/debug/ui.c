@@ -46,6 +46,10 @@ static int cmd_p(char *args);
 
 static int cmd_x(char *args);
 
+static int cmd_w(char *args);
+
+static int cmd_d(char *args);
+
 static struct {
   char *name;
   char *description;
@@ -60,6 +64,8 @@ static struct {
 	{ "info", "info", cmd_info },
 	{ "p", "p EXPR", cmd_p }, 
 	{ "x", "x", cmd_x },
+	{ "w", "w", cmd_w }, 
+	{ "d", "d", cmd_d }, 
 };
 
 #define NR_CMD (sizeof(cmd_table) / sizeof(cmd_table[0]))
@@ -109,21 +115,16 @@ static int cmd_info(char *args) {
 		return 0;
 	}
 	if (strcmp(arg, "r") == 0) { // registers
-		// static const char *regsl[] = {"eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"};
-		// static const char *regsw[] = {"ax", "cx", "dx", "bx", "sp", "bp", "si", "di"};
-		// static const char *regsb[] = {"al", "cl", "dl", "bl", "ah", "ch", "dh", "bh"};
-		for (int i = R_EAX; i <= R_EDI; ++i) {
+		for (int i = R_EAX; i <= R_EDI; ++i) 
 			printf("%s %#20x %20d\n", regsl[i], reg_l(i), reg_l(i));
-		}
 		printf("eip %#20x\n", cpu.eip);
-		for (int i = R_AX; i <= R_DI; ++i) {
+		for (int i = R_AX; i <= R_DI; ++i) 
 			printf("%s %#20x %20d\n", regsw[i], reg_w(i), reg_w(i));
-		}
-		for (int i = R_AL; i <= R_BH; ++i) {
+		for (int i = R_AL; i <= R_BH; ++i) 
 			printf("%s %#20x %20d\n", regsb[i], reg_b(i), reg_b(i));
-		}
 	} else if (strcmp(arg, "w") == 0) { // watchpoints
-		printf("waiting for implement\n");
+		// printf("waiting for implement\n");
+		info_wp();
 	} else {
 		printf("ERROR: valid args\n");
 	}
@@ -162,6 +163,45 @@ static int cmd_x(char *args) { // simple version: no need to calculate expr
 		printf("%#x:  %#.8x\n", expr, vaddr_read(expr, 4));
 		expr += 4;
 	}
+	return 0;
+}
+
+static int cmd_w(char *args) {
+	char *arg = strtok(NULL, " ");
+	if (arg == NULL) {
+		printf("ERROR: lack of parameter\n");
+		return 0;
+	}
+	bool is_valid_expr = false;
+	int nowv = expr(args, &is_valid_expr);
+	if (!is_valid_expr) {
+		printf("ERORR: invalid expr!\n");
+		return 0;
+	}
+	WP *now_wp = new_wp();
+	strcpy(now_wp->expr_str, args);
+	now_wp->val = nowv;
+	return 0;
+}
+
+static int cmd_d(char *args) {
+	char *arg = strtok(NULL, " ");
+	if (arg == NULL) {
+		printf("ERROR: lack of parameter\n");
+		return 0;
+	}
+	int N;
+	sscanf(args, "%d", &N);
+	/*
+	WP *i = head;
+	while (i != NULL && i->NO != N) i = i->next;
+	if (i == NULL) {
+		printf("ERROR: watchpoint not found\n");
+		return 0;
+	}
+	*/
+	WP *now_wp = find_wp(N);
+	free_wp(now_wp);
 	return 0;
 }
 

@@ -11,6 +11,8 @@ void init_wp_pool() {
   for (i = 0; i < NR_WP; i ++) {
     wp_pool[i].NO = i;
     wp_pool[i].next = &wp_pool[i + 1];
+		memset(wp_pool[i].expr_str, 0, sizeof(wp_pool[i].expr_str));
+		wp_pool[i].val = 0; wp_pool[i].hit_times = 0;
   }
   wp_pool[NR_WP - 1].next = NULL;
 
@@ -20,25 +22,53 @@ void init_wp_pool() {
 
 /* TODO: Implement the functionality of watchpoint */
 
-int wp_tot;
-
 WP* new_wp() {
-	if (wp_tot == NR_WP) {
+	if (free_ == NULL) {
+		printf("not enough wp\n");
 		assert(0);
 	}
-	++wp_tot;
 	WP *now = free_; free_ = free_->next;
 	now->next = head; head = now;
 	return now;
 }
 
 void free_wp(WP *wp) {
+	if (wp == NULL) return;
+	if (head == NULL) {
+		printf("delete failed\n");
+		assert(0);
+	}
 	WP *i = NULL;
 	if (head == wp) {
 		i = head->next;
 		head->next = free_; free_ = head;
 		head = i;
+		return;
 	}
 	i = head;
-	for (i = head; i->next != wp; i = i->next);
+	while (i->next != wp && i->next != NULL) i = i->next;
+	if (i->next == NULL) {
+		printf("wp not found\n");
+		assert(0);
+	}
+	i->next = wp->next; 
+	wp->next = free_; free_ = wp;
+}
+
+void info_wp() {
+	if (head == NULL) {
+		printf("No watchpoints.\n");
+		return;
+	}
+	printf("Num          Hit_times          What\n");
+	for (WP *i = head; i != NULL; i = i->next) {
+		printf("%d            %d                  %s\n", i->NO, i->hit_times, i->expr_str);
+	}
+}
+
+WP* find_wp(int n) {
+	WP *i = head;
+	while (i != NULL && i->NO != n) i = i->next;
+	if (i == NULL || i->NO != n) return NULL;
+	return i;
 }
