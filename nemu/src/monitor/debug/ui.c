@@ -144,26 +144,24 @@ static int cmd_p(char *args) {
 }
 
 static int cmd_x(char *args) { // simple version: no need to calculate expr
-	// assert(0);
-	// char *arg = strtok(NULL, " ");
-	char *arg = args;
-	// puts(arg);
+	char *arg = strtok(NULL, " ");
 	int n, val;
 	if (arg == NULL) {
 		printf("ERROR: lack of parameter\n");
 		return 0;
 	}
 	sscanf(arg, "%d", &n);
-	arg = strtok(NULL, " ");
-	puts(arg); assert(0);
-	if (arg == NULL) {
+	// arg = strtok(NULL, " ");
+	// puts(arg); assert(0);
+	char *expr_str = arg + strlen(arg) + 1;
+	if (*expr_str == '\0') {
 		printf("ERORR: lack of parameter\n");
 		return 0;
 	}
 	// sscanf(arg, "%x", &expr);
 	// Log("n=%d expr=%x\n", n, expr);
 	bool is_success = false; 
-	val = expr(arg, &is_success);
+	val = expr(expr_str, &is_success);
 	if (is_success == false) {
 		printf("Invalid expression!\n");
 		return 0;
