@@ -197,7 +197,6 @@ static bool check_parentheses(int l, int r) {
 }
 
 static uint32_t eval(int l, int r) {
-	// Log("l=%d r=%d", l, r);
 	if (l > r) {
 		is_expr_valid = false;
 		Log("empty expr");
@@ -212,8 +211,6 @@ static uint32_t eval(int l, int r) {
 				sscanf(tokens[l].str, "%x", &num);
 				return num;
 			case TK_REG:	
-				// TODO;
-				// char *_reg = tokens[l].str + 1;
 				for (int i = R_EAX; i <= R_EDI; ++i) 
 					if (strcmp(reg_name(i, 4), tokens[l].str + 1) == 0) return reg_l(i);
 				for (int i = R_AX; i <= R_DI; ++i)
@@ -243,7 +240,6 @@ static uint32_t eval(int l, int r) {
 				--tot;
 				if (tot < 0) {
 					is_expr_valid = false;
-					Log("bracket match failed, l=%d r=%d i=%d", l, r, i);
 					return 0;
 				}
 			} else if (tot == 0) {

@@ -50,25 +50,6 @@ static int cmd_w(char *args);
 
 static int cmd_d(char *args);
 
-/*
-static struct {
-  char *name;
-  char *description;
-  int (*handler) (char *);
-} cmd_table [] = {
-  { "help", "Display informations about all supported commands", cmd_help },
-  { "c", "Continue the execution of the program", cmd_c },
-  { "q", "Exit NEMU", cmd_q },
-
-	{ "si", "Step instruction", cmd_si },
-	{ "info", "info", cmd_info },
-	{ "p", "p EXPR", cmd_p }, 
-	{ "x", "x", cmd_x },
-	{ "w", "w", cmd_w }, 
-	{ "d", "d", cmd_d }, 
-};
-*/
-
 static struct {
 	char *name;
 	char *description;
@@ -121,7 +102,7 @@ static int cmd_si(char *args) {
 		sscanf(arg, "%d", &i);
 	}
 
-	cpu_exec(i); // no need to care about if i < 0
+	cpu_exec(i); 
 	return 0;
 }
 
@@ -141,7 +122,6 @@ static int cmd_info(char *args) {
 		for (int i = R_AL; i <= R_BH; ++i) 
 			printf("%s %#20x %20d\n", regsb[i], reg_b(i), reg_b(i));
 	} else if (strcmp(arg, "w") == 0) { // watchpoints
-		// printf("waiting for implement\n");
 		info_wp();
 	} else {
 		printf("ERROR: valid args\n");
@@ -169,15 +149,11 @@ static int cmd_x(char *args) {
 		return 0;
 	}
 	sscanf(arg, "%d", &n);
-	// arg = strtok(NULL, " ");
 	char *expr_str = arg + strlen(arg) + 1;
-	// puts(expr_str); assert(0);
 	if (*expr_str == '\0') {
 		printf("ERORR: lack of parameter\n");
 		return 0;
 	}
-	// sscanf(arg, "%x", &expr);
-	// Log("n=%d expr=%x\n", n, expr);
 	bool is_success = false; 
 	val = expr(expr_str, &is_success);
 	if (is_success == false) {
