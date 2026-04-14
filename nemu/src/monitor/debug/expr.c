@@ -240,6 +240,7 @@ static uint32_t eval(int l, int r) {
 				--tot;
 				if (tot < 0) {
 					is_expr_valid = false;
+					Log("bracket match failed, l=%d r=%d i=%d", l, r, i);
 					return 0;
 				}
 			} else if (tot == 0) {
@@ -318,7 +319,7 @@ uint32_t expr(char *e, bool *success) {
 		}
 	}
 
-	is_expr_valid = true; // initialization
+	is_expr_valid = true; 
 
 	int32_t result = eval(0, nr_token - 1);
 	if (is_expr_valid) {
