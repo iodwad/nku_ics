@@ -50,6 +50,7 @@ static int cmd_w(char *args);
 
 static int cmd_d(char *args);
 
+/*
 static struct {
   char *name;
   char *description;
@@ -59,7 +60,6 @@ static struct {
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
 
-  /* TODO: Add more commands */
 	{ "si", "Step instruction", cmd_si },
 	{ "info", "info", cmd_info },
 	{ "p", "p EXPR", cmd_p }, 
@@ -67,7 +67,25 @@ static struct {
 	{ "w", "w", cmd_w }, 
 	{ "d", "d", cmd_d }, 
 };
+*/
 
+static struct {
+	char *name;
+	char *description;
+	int (*handler) (char *);
+} cmd_table [] = {
+	{ "help", "Display informations about all supported commands", cmd_help },
+	{ "c", "Continue the execution of the program", cmd_c },
+	{ "q", "Exit NEMU", cmd_q },
+
+	/* TODO: Add more commands */
+	{ "si", "Single step execution: si [N]. Step N instructions, default is 1", cmd_si },
+	{ "info", "Print program status: info r (registers) or info w (watchpoints)", cmd_info },
+	{ "p", "Evaluate expression: p EXPR. Calculate the value of the given expression", cmd_p },
+	{ "x", "Scan memory: x N EXPR. Evaluate EXPR as address, print N consecutive 4-bytes in hex", cmd_x },
+	{ "w", "Set watchpoint: w EXPR. Pause program when the value of EXPR changes", cmd_w },
+	{ "d", "Delete watchpoint: d N. Delete the watchpoint with ID number N", cmd_d },
+};
 #define NR_CMD (sizeof(cmd_table) / sizeof(cmd_table[0]))
 
 static int cmd_help(char *args) {
